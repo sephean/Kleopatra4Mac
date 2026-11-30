@@ -1,4 +1,4 @@
-// Draws the app icon (a red padlock marked with a white "K", on a gray tile) and writes an .iconset folder.
+// Draws the app icon (a red padlock marked with a white "K", on a white tile) and writes an .iconset folder.
 // Usage: swift scripts/make-icon.swift <output.iconset>
 import AppKit
 
@@ -27,19 +27,19 @@ func draw(size: CGFloat) -> Data {
     let tileRect = r(100, 100, 824, 824)
     let tile = CGPath(roundedRect: tileRect, cornerWidth: 185 * s, cornerHeight: 185 * s, transform: nil)
     ctx.saveGState()
-    ctx.setShadow(offset: CGSize(width: 0, height: -10 * s), blur: 28 * s, color: rgb(0, 0, 0, 0.35))
+    ctx.setShadow(offset: CGSize(width: 0, height: -10 * s), blur: 28 * s, color: rgb(0, 0, 0, 0.22))
     ctx.addPath(tile)
-    ctx.setFillColor(rgb(0.3, 0.31, 0.35))
+    ctx.setFillColor(rgb(1, 1, 1))
     ctx.fillPath()
     ctx.restoreGState()
     ctx.saveGState()
     ctx.addPath(tile)
     ctx.clip()
-    ctx.drawLinearGradient(gradient([rgb(0.46, 0.48, 0.53), rgb(0.29, 0.3, 0.34)]),
+    ctx.drawLinearGradient(gradient([rgb(1, 1, 1), rgb(0.93, 0.94, 0.96)]),
                            start: CGPoint(x: 0, y: tileRect.maxY), end: CGPoint(x: 0, y: tileRect.minY), options: [])
     ctx.restoreGState()
     ctx.addPath(tile)
-    ctx.setStrokeColor(rgb(1, 1, 1, 0.1))
+    ctx.setStrokeColor(rgb(0, 0, 0, 0.07))
     ctx.setLineWidth(2 * s)
     ctx.strokePath()
 
