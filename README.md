@@ -51,7 +51,7 @@ Passphrases are always asked by GnuPG's own secure dialog (pinentry-mac); Kleo4M
 ## Build
 
 ```bash
-git clone https://github.com/seph36/Kleopatra4Mac.git
+git clone https://github.com/sephean/Kleopatra4Mac.git
 cd Kleopatra4Mac
 ./scripts/build-app.sh
 open build/Kleo4Mac.app
