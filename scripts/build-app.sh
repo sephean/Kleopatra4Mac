@@ -1,20 +1,20 @@
 #!/bin/sh
-# Builds Kleo4Mac.app in ./build. Usage: ./scripts/build-app.sh
+# Builds GPG4Mac.app in ./build. Usage: ./scripts/build-app.sh
 set -eu
 cd "$(dirname "$0")/.."
 
-APP=build/Kleo4Mac.app
+APP=build/GPG4Mac.app
 VERSION=1.0.0
 
 swift build -c release
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$(swift build -c release --show-bin-path)/Kleo" "$APP/Contents/MacOS/Kleo"
+cp "$(swift build -c release --show-bin-path)/GPG4Mac" "$APP/Contents/MacOS/GPG4Mac"
 
-ICONSET=build/Kleo.iconset
+ICONSET=build/GPG4Mac.iconset
 rm -rf "$ICONSET"
 swift scripts/make-icon.swift "$ICONSET"
-iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/Kleo.icns"
+iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/GPG4Mac.icns"
 rm -rf "$ICONSET"
 
 cat > "$APP/Contents/Info.plist" <<EOF
@@ -22,11 +22,11 @@ cat > "$APP/Contents/Info.plist" <<EOF
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>Kleo4Mac</string>
-  <key>CFBundleDisplayName</key><string>Kleo4Mac</string>
-  <key>CFBundleIdentifier</key><string>io.github.s3raphine.kleo</string>
-  <key>CFBundleExecutable</key><string>Kleo</string>
-  <key>CFBundleIconFile</key><string>Kleo</string>
+  <key>CFBundleName</key><string>GPG4Mac</string>
+  <key>CFBundleDisplayName</key><string>GPG4Mac</string>
+  <key>CFBundleIdentifier</key><string>io.github.sephean.gpg4mac</string>
+  <key>CFBundleExecutable</key><string>GPG4Mac</string>
+  <key>CFBundleIconFile</key><string>GPG4Mac</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>$VERSION</string>
   <key>CFBundleVersion</key><string>$VERSION</string>

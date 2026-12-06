@@ -13,12 +13,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct KleoApp: App {
+struct GPG4MacApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @State private var model = AppModel()
 
     var body: some Scene {
-        Window("Kleo4Mac", id: "main") {
+        Window("GPG4Mac", id: "main") {
             ContentView()
                 .environment(model)
                 .frame(minWidth: 940, minHeight: 540)

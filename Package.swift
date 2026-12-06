@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "Kleo",
+    name: "GPG4Mac",
     platforms: [.macOS(.v14)],
     targets: [
         .executableTarget(
-            name: "Kleo",
-            path: "Sources/Kleo"
+            name: "GPG4Mac",
+            path: "Sources/GPG4Mac"
         ),
     ]
 )

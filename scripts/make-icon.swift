@@ -2,7 +2,7 @@
 // Usage: swift scripts/make-icon.swift <output.iconset>
 import AppKit
 
-let out = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "Kleo.iconset")
+let out = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "GPG4Mac.iconset")
 try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
 
 func rgb(_ r: CGFloat, _ g: CGFloat, _ b: CGFloat, _ a: CGFloat = 1) -> CGColor {

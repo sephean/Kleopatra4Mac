@@ -427,7 +427,7 @@ enum GPG {
         return head.contains("-----BEGIN PGP PUBLIC KEY BLOCK-----") || head.contains("-----BEGIN PGP PRIVATE KEY BLOCK-----")
     }
 
-    /// "report.pdf (2).gpg" → "report.pdf": drops the extension Kleo added and the " (N)"
+    /// "report.pdf (2).gpg" → "report.pdf": drops the extension GPG4Mac added and the " (N)"
     /// that uniqueURL adds so it never overwrites an existing file.
     static func originalName(of file: URL) -> URL {
         let base = file.deletingPathExtension()

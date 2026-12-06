@@ -292,7 +292,7 @@ struct GPGMissingView: View {
         ContentUnavailableView {
             Label("GnuPG Is Not Installed", systemImage: "exclamationmark.triangle")
         } description: {
-            Text("Kleo4Mac uses GnuPG to manage keys, like other OpenPGP certificate managers. Install it, then reopen Kleo4Mac:\n\nbrew install gnupg pinentry-mac\n\nor install GPG Suite from gpgtools.org.")
+            Text("GPG4Mac uses GnuPG to manage keys, like other OpenPGP certificate managers. Install it, then reopen GPG4Mac:\n\nbrew install gnupg pinentry-mac\n\nor install GPG Suite from gpgtools.org.")
                 .textSelection(.enabled)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
